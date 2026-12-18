@@ -175,6 +175,9 @@ importers:
       '@mmap/schema':
         specifier: workspace:*
         version: link:../../packages/schema
+      mermaid:
+        specifier: ^11.6.0
+        version: 11.15.0
       react:
         specifier: ^19.0.0
         version: 19.2.7
