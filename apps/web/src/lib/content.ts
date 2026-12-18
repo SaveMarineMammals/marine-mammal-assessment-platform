@@ -1,3 +1,4 @@
+import manateeFieldGuideRaw from '../../../../docs/protocols/manatee-v1-field-guide.md?raw';
 import { parseFrontmatter } from './frontmatter.js';
 
 export interface MarkdownDocument {
@@ -7,12 +8,6 @@ export interface MarkdownDocument {
 }
 
 const markdownModules = import.meta.glob('../../content/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>;
-
-const protocolGuide = import.meta.glob('../../../docs/protocols/manatee-v1-field-guide.md', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -36,9 +31,5 @@ export function getContentPage(slug: 'home' | 'app' | 'docs'): MarkdownDocument 
 }
 
 export function getManateeFieldGuide(): MarkdownDocument {
-  const key = Object.keys(protocolGuide)[0];
-  if (!key) {
-    throw new Error('Missing manatee field guide');
-  }
-  return parseMarkdown(protocolGuide[key]);
+  return parseMarkdown(manateeFieldGuideRaw);
 }
