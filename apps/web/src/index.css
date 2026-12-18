@@ -276,6 +276,27 @@ th {
   margin: 1rem 0;
 }
 
+.mermaid-diagram {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.mermaid-diagram__canvas {
+  width: fit-content;
+  min-width: 100%;
+}
+
+.mermaid-diagram__canvas svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.85);
